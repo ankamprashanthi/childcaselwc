@@ -1,0 +1,48 @@
+<template>
+    
+         <div class="slds-related-list__header slds-grid slds-grid_align-spread slds-p-around_small slds-border_bottom">
+            <div class="slds-media slds-media_center">
+              <div class="slds-media__figure">
+                 <lightning-icon icon-name="custom:custom51" title="custom51"   class="slds-m-right_small">
+
+                 </lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                  <h2 class="slds-text-heading_small slds-truncate" title="Child Cases"> Child Cases</h2>
+             </div>   
+             <div>
+             </div>
+           
+            <div>
+                <lightning-button-group>
+                <lightning-button label="New" title="Non-primary action" ></lightning-button>
+                <lightning-button label="Edit" title="Non-primary action" ></lightning-button>
+                </lightning-button-group>   
+           </div>
+        </div>
+    <template if:true={hasCases}>
+        <!--<table class="slds-table slds-table_col-bordered slds-table_striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Parent Case</th>
+                    <th>Created by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={caseList} for:item="clist">
+                    <tr key={clist.Id}>
+                        <td>{clist.Name}</td>
+                        <td>{clist.Case__c}</td>
+                        <td>{clist.CreatedById}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>-->
+        <lightning-datatable key-field="Id" data={caseList} columns={columns}
+        show-row-number-column
+                row-number-offset={rowOffset}
+                hide-checkbox-column></lightning-datatable>
+    </template>
+    
+</template>
