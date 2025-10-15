@@ -22,22 +22,17 @@ export default class ChildCaseFileList extends NavigationMixin(LightningElement)
             }); 
         }
 
-    handlePreview(event) {
-    const docId = event.target.dataset.id;
+     
+
+handlePreview(event) {
+    const docId = event.target.dataset.id; // Use ContentDocumentId
     this[NavigationMixin.Navigate]({
         type: 'standard__recordPage',
-        /*attributes: {
+        attributes: {
             recordId: docId,
             objectApiName: 'ContentDocument',
             actionName: 'view'
-        },*/
-       attributes: {
-            pageName: 'filePreview'
-        },
-        state: {
-            selectedRecordId: versionId
         }
-
     });
 }
 

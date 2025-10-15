@@ -49,31 +49,5 @@ public with sharing class ChildCaseListController {
             this.contentDocumentId = contentDocumentId;
         }
     }
-    /* @AuraEnabled(cacheable=true)
-     public static Map<ID,String> getFiles(Id caseId)
-     {
-        List<ContentDocumentLink> links = [
-            SELECT ContentDocumentId
-            FROM ContentDocumentLink
-            WHERE LinkedEntityId = :caseId
-        ];
-
-        List<ID> docIds = new List<ID>();
-        for (ContentDocumentLink link : links) {
-            docIds.add(link.ContentDocumentId);
-        }
-
-        List<ContentVersion> versions = [
-            SELECT Id, ContentDocumentId,FileExtension,Title
-            FROM ContentVersion
-            WHERE ContentDocumentId IN :docIds
-        ];
-        Map<ID,String> mapIdTitle=new Map<ID,String>();
-        for(ContentVersion docLink:versions)
-        {
-            mapIdTitle.put(docLink.ContentDocumentId,docLink.Title);
-        }
-        return mapIdTitle;
-     }*/
 
 }
